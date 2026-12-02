@@ -281,7 +281,7 @@
 .forge-vision-col {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   justify-content: center;
 }
 
@@ -290,10 +290,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 28px;
+  width: 28px;
+  height: 22px;
   padding: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-muted, rgba(255, 255, 255, 0.78));
@@ -303,6 +303,163 @@
 .forge-vision-btn:hover:not(:disabled) {
   background: rgba(99, 102, 241, 0.22);
   border-color: rgba(129, 140, 248, 0.5);
+  color: #ffffff;
+}
+
+/* Live Context Strip (DOM + Tokens Toggle, Pinned CLJS Sources, Picked Elements) */
+.forge-ctx-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.forge-ctx-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted, rgba(255, 255, 255, 0.65));
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forge-ctx-toggle.is-on {
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+}
+
+.forge-ctx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  background: rgba(99, 102, 241, 0.14);
+  color: #c7d2fe;
+  font-size: 11px;
+}
+
+.forge-ctx-chip.is-ok {
+  border-color: rgba(52, 211, 153, 0.38);
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7f3d0;
+}
+
+.forge-ctx-chip.is-err {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.forge-ctx-chip.is-dom {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 165, 233, 0.14);
+  color: #bae6fd;
+}
+
+.forge-ctx-chip code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forge-ctx-x {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  cursor: pointer;
+}
+
+.forge-ctx-x:hover {
+  background: rgba(239, 68, 68, 0.45);
+  color: #ffffff;
+}
+
+.forge-insp-code-btn {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forge-insp-code-btn:hover code {
+  color: #a5b4fc;
+}
+
+/* Live DOM Element Picker Overlay */
+.forge-pick-box {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  border: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: left 0.05s linear, top 0.05s linear, width 0.05s linear, height 0.05s linear;
+}
+
+.forge-pick-tip {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 17, 24, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.forge-pick-cancel {
+  appearance: none;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.forge-pick-cancel:hover {
+  background: rgba(239, 68, 68, 0.34);
   color: #ffffff;
 }
 
@@ -379,7 +536,7 @@
 
 .forge-code-panel {
   flex: 1 1 auto;
-  min-height: 190px;
+  min-height: 120px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -602,6 +759,7 @@
 
 /* Banners & History & Export */
 .forge-banner {
+  flex-shrink: 0;
   padding: 7px 10px;
   border-radius: 8px;
   font-size: 12px;
@@ -631,15 +789,22 @@
 
 .forge-history-panel,
 .forge-export-box {
-  padding: 8px 10px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  background: rgba(12, 14, 21, 0.92);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 165px;
+  min-height: 120px;
+  max-height: 230px;
   overflow-y: auto;
+}
+
+.forge-history-panel > *,
+.forge-export-box > * {
+  flex-shrink: 0;
 }
 
 .forge-export-head {
@@ -667,14 +832,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.forge-history-row:hover {
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .forge-history-copy {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
   font-size: 12px;
+  min-width: 0;
 }
 
 .forge-history-time {
